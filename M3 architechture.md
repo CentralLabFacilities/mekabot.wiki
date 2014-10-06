@@ -1,4 +1,4 @@
-## Overview
+## M3 Overview
 This schema illustrates the different software components that runs on the robot, from the very end user interface to actually controlling the motors: 
 [![M3 Software architecture](https://docs.google.com/drawings/d/1k4oZghxkHyQGyi3N8z-f0xTZeHwmo-l4X53LVXrH0QY/pub?w=1121&amp)](http://goo.gl/OcNcvQ)
 
@@ -21,3 +21,7 @@ To see all the connected slaves and their status:
 ```bash
 ethercat slaves
 ```
+### RTAI for realtime applications
+https://www.rtai.org/
+### Kernel Module m3ec.ko
+This module is the bridge between kernel and user space.
