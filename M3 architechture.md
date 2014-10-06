@@ -4,8 +4,8 @@ This schema illustrates the different software components that runs on the robot
 
 ## Hardware
 ### Motors
-Each motor (series elastic or not) is connected to a board which deals with low-level control and EtherCAT communication. They are controlled at 4Khz.
-You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf)
+Each motor (series elastic or not) is connected to a board which deals with low-level control and EtherCAT communication. They are controlled at 4Khz by the EtherCAT boards, i.e the DSPs (for Digital Signal Processing unit).
+You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf).
 ### EtherCAT boards / DSP
 The DSP are tiny electronic boards designed and programmed by Meka robotics. They contain alll necessary configuration for the electronic components, a communication applet (EtherCAT applet) and an internal PID for control. Source code can be found in mekabot/m3meka/m3dsp.
 There is also a python script m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I would not recommend it.
