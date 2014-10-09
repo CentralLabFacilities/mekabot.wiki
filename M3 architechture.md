@@ -24,4 +24,4 @@ ethercat slaves
 ### RTAI for realtime applications
 https://www.rtai.org/
 ### Kernel Module m3ec.ko
-This module is the bridge between kernel and user space.
+This module is the bridge between kernel and user space. It is used to get all the information (current torque, current 'current' etc) from the slaves (the EtherCAT boards connected to the motors) and writes them to a shared memory (an realtime shared memory). Ideally is would run at the same speed as the m3rt_server but due to the amount  of slaves (~40) on the robot, it requires that the data is split into multiple ethernet frames, called domains. On the robot, we need to have 4 domains to get all the 40 slaves data, meaning that the kernel module needs to run at 4 times the m3rt_server speed, 4*1Khz = 4Khz. Then every 4 runs, it send a **synchronisation semaphore** to the m3rt_server so it knows data has been updated.
