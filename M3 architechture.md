@@ -23,7 +23,9 @@ ethercat slaves
 ```
 ### RTAI for realtime applications
 https://www.rtai.org/
+
 http://www.cs.ru.nl/lab/rtai/RTAI_User_Manual-3.4.pdf
+
 For the latency test, you should run: 
 ```
 cd /usr/realtime/testsuite/kern/latency/
