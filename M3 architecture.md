@@ -1,8 +1,4 @@
 ## Meka robot overview
-### Mekabot M3 software
-This schema illustrates the different software components that runs on the robot, from the very end user interface to actually controlling the motors:
-[![M3 Software architecture](https://docs.google.com/drawings/d/1k4oZghxkHyQGyi3N8z-f0xTZeHwmo-l4X53LVXrH0QY/pub?w=1121&amp)](http://goo.gl/OcNcvQ)
-
 ## Hardware
 ### Motors
 
@@ -39,7 +35,10 @@ This is the 'extra' computer. It's a standard Ubuntu 14.04 LTS (oct 2014) with t
 This computer is used to develop python demos, using the cameras, kinects, microphones or whatever and ROS related stuff that should not be inside the real-time computer.
 
 
-## Hardware
+## Software
+### Mekabot M3 software
+This schema illustrates the different software components that runs on the robot, from the very end user interface to actually controlling the motors:
+[![M3 Software architecture](https://docs.google.com/drawings/d/1k4oZghxkHyQGyi3N8z-f0xTZeHwmo-l4X53LVXrH0QY/pub?w=1121&amp)](http://goo.gl/OcNcvQ)
 ### RTAI for real-time applications
 https://www.rtai.org/
 
@@ -94,5 +93,4 @@ You can read a bit more on interruptions in the RTAI world in the source dir of 
 #### M3Components
 #### TCP/IP server
 #### Protobufs
-
 
