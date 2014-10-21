@@ -1,4 +1,5 @@
 ## Meka robot overview
+![Meka robot at Ensta Paristech](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka.jpg)
 ## Hardware
 ### Motors
 
@@ -93,4 +94,3 @@ You can read a bit more on interruptions in the RTAI world in the source dir of 
 #### M3Components
 #### TCP/IP server
 #### Protobufs
-
