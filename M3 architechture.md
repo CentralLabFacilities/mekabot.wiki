@@ -22,11 +22,22 @@ ethercat master
 To see all the connected slaves and their status:
 ```bash
 ethercat slaves # Maybe ethercat slaves -v for more verbose
+# Or the short (you need to have m3 installed)
+lsec
 ```
 ### Computers
 The Meka robot at Ensta ParisTech has two embedded computers on it : **meka-mob** and **meka-moch**.
-#### Meka-moch (PC)
 #### Meka-mob (RTPC)
+This is the real-time PC, i.e an Ubuntu 14.04 LTS (oct 2014) Desktop with an RTAI-patched kernel. It has two Ethernet controllers : a simple one connected to internet via the internal router, and one connected to the EtherCAT boards (via multiple series of switches). This computer has the responsability to launch the real-time server, updating status from all the EC boards, receiving commands and parameters from connected clients (via TCP/IP) and sending them to the EC boards. 
+
+This computer is used to develop real-time components (inside the 1Khz real-time loop) and shared memory components. You might also integrate some ROS real-time components in your M3 components or shared memory components (see http://wiki.ros.org/realtime_tools).
+
+> Note: This computer should **not** be loaded with 'heavy' stuff (computationally speaking), graphics and crazy web browsing while running the real-time server. It might cause unexpected interruptions and break the real-time loop, and hang the computer (the robot will crash).
+#### Meka-moch (PC)
+This is the 'extra' computer. It's a standard Ubuntu 14.04 LTS (oct 2014) with the m3 python API installed. The eyes cameras and the kinect(s) are connected to this computer.
+
+This computer is used to develop python demos, using the cameras, kinects, microphones or whatever and ROS related stuff that should not be inside the real-time computer.
+
 
 ## Hardware
 ### RTAI for real-time applications
