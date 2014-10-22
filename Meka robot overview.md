@@ -1,4 +1,3 @@
-## Meka robot overview
 ![Meka robot at Ensta Paristech](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka.jpg)
 ## Hardware
 ### Motors
@@ -30,6 +29,7 @@ This is the real-time PC, i.e an Ubuntu 14.04 LTS (oct 2014) Desktop with an RTA
 This computer is used to develop real-time components (inside the 1Khz real-time loop) and shared memory components. You might also integrate some ROS real-time components in your M3 components or shared memory components (see http://wiki.ros.org/realtime_tools).
 
 > Note: This computer should **not** be loaded with 'heavy' stuff (computationally speaking), graphics and crazy web browsing while running the real-time server. It might cause unexpected interruptions and break the real-time loop, and hang the computer (the robot will crash).
+
 #### Meka-moch (PC)
 This is the 'extra' computer. It's a standard Ubuntu 14.04 LTS (oct 2014) with the m3 python API installed. The eyes cameras and the kinect(s) are connected to this computer.
 
