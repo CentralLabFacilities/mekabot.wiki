@@ -1,8 +1,8 @@
 MoveIt! for the Meka robot
 ===
-![Meka moveit](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka_moveit_small.jpg)
+![Meka moveit](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka_moveit_small.png)
 
-### M3 Ros_control
+### m3ros_control
 Documentation available at https://github.com/ahoarau/m3ros_control
 ```
 source ~/m3ros_control/setup.bash
