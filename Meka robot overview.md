@@ -21,6 +21,25 @@ ethercat slaves # Maybe ethercat slaves -v for more verbose
 # Or the shortcut (you need to have m3 installed)
 lsec
 ```
+### Arms
+- Codename :  a2r4
+  - right arm : ma17
+  - left arm : ma20
+- Num axes = 7 (redundant robot)
+- Human size - Same joint limits as human arm
+- Weight = 7kg+hand (0.8kg)
+- Inverse kinematics = ikfast (python bindings)
+- Inverse dynamics = mass model only (gravity compensation) via KDL (complete inverse dynamics model is unstable due to high noise in the velocities and accelerations)
+- Controlled in **torque** (position commands are converted into a torque command)
+- Payload max : <2Kg
+- Precision : <1 cm
+- Repetability: good enough for reinforcement learning
+
+### Hand
+
+### Head
+
+### Base + Lift
 ### Computers
 The Meka robot at Ensta ParisTech has two embedded computers on it : **meka-mob** and **meka-moch**.
 #### Meka-mob (RTPC)
