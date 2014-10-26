@@ -1,4 +1,4 @@
-MoveIt! for the Meka robot
+ROS Control and MoveIt! for the Meka robot
 ===
 ![Meka moveit](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka_moveit_small.png)
 
