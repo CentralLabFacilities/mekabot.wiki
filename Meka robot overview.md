@@ -22,6 +22,7 @@ ethercat slaves # Maybe ethercat slaves -v for more verbose
 lsec
 ```
 ### Arms
+![Meka A2 Arm](http://venturebeat.files.wordpress.com/2013/12/meka-arm.jpg)
 - Codename :  a2r4
   - right arm : ma17
   - left arm : ma20
