@@ -6,8 +6,11 @@ The robot at Ensta Paris has 40 motors to actuate all 40 joints. It has 7 per ar
 
 You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf).
 ### EtherCAT boards / DSP
-The DSP are tiny electronic boards designed and programmed by Meka robotics. They contain all necessary configuration for the electronic components, a communication applet (EtherCAT applet) and an internal PID for control. Source code can be found in mekabot/m3meka/m3dsp.
-There is also a python script m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I do not recommend it (can potentially cause hardware issues).
+EtherCAT is the realtime communication protocol used by the realtime computer to communicate with the robot's controller boards, called the DSPs.
+The DSPs have been designed and programmed by Meka robotics. They contain all necessary configuration for the electronic components, a communication applet (EtherCAT applet) and an internal PID for controlling the motor. Source code can be found in mekabot/m3meka/m3dsp.
+
+> Note: There is a python script called m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I do not recommend anyone non (highly) advised to use it (can potentially cause hardware issues).
+
 ### EtherCAT
 This is the communication protocol of the robot, it's a realtime ethernet protocol (i.e. fast, allocation-free and deterministic). Every motor is connected to the realtime computer (meka-mob) via ethernet cables and firewire cables (EtherCAT over firewire). The official EtherCAT by berkhoff : http://www.beckhoff.com/EtherCAT/
 On the realtime computer runs the 'EtherCAT master', the core program. We use an open source implementation of the EtherCAT Master program by [IgH](http://etherlab.org/en/ethercat/). When you launch the EtherCAT master (it is launched automatically on the robot), it scans the ethernet bus to find all the EtherCAT slaves connected (i.e. the boards connected to the motors) via a patch ethernet driver, ping all the slaves and preallocate all necessary resources to be real-time safe.
