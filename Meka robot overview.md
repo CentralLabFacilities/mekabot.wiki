@@ -35,7 +35,7 @@ lsec
 - Controlled in **torque**, **position** and (new) **velocity** (position commands are converted into a torque command)
 - Payload max : <2Kg
 - Precision : <1 cm
-- Repetability: good enough for reinforcement learning
+- Repeatability: good enough for reinforcement learning
 
 ### Hand
 - Codename :  h2r5
@@ -47,11 +47,21 @@ lsec
 - Weight = ~ 0.8kg
 - Controlled in **torque** and **position** (position commands are converted into a torque command)
 - Payload max : <1Kg
-- Repetability: bad due to high friction.
+- Repeatability: bad due to high friction.
 
 ### Head
+- Codename :  s2r1
+- Number of DOF = 5 (2 thumb, and 1 per finger)
+- Motors : Brushless DC motors, no SEAs
+- Controlled in **position only** (no series elastic actuators)
 
 ### Base + Lift
+- Codename :  mb2
+- Quasi holonomic behavior
+- Number of DOF = 3 (X,Y and \theta)
+- Can sense the applied forces (estimation base on current)
+- Wheels by Holomni LLC (also bought by Google in december 2013)
+
 ### Computers
 The Meka robot at Ensta ParisTech has two embedded computers on it : **meka-mob** and **meka-moch**.
 #### Meka-mob (RTPC)
