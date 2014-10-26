@@ -7,9 +7,9 @@ The robot at Ensta Paris has 40 motors to actuate all 40 joints. It has 7 per ar
 You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf).
 ### EtherCAT boards / DSP
 The DSP are tiny electronic boards designed and programmed by Meka robotics. They contain all necessary configuration for the electronic components, a communication applet (EtherCAT applet) and an internal PID for control. Source code can be found in mekabot/m3meka/m3dsp.
-There is also a python script m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I do not recommend it (very much).
+There is also a python script m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I do not recommend it (can potentially cause hardware issues).
 ### EtherCAT
-This is the communication protocol of the robot, it's a realtime ethernet protocol (i.e. fast, allocation-free and deterministic). Every motor is connected to the realtime computer (meka-mob) via ethernet cables and firewire cables (EtherCAT over firewire). The official EtherCAT berkhoff : http://www.beckhoff.com/EtherCAT/
+This is the communication protocol of the robot, it's a realtime ethernet protocol (i.e. fast, allocation-free and deterministic). Every motor is connected to the realtime computer (meka-mob) via ethernet cables and firewire cables (EtherCAT over firewire). The official EtherCAT by berkhoff : http://www.beckhoff.com/EtherCAT/
 On the realtime computer runs the 'EtherCAT master', the core program. We use an open source implementation of the EtherCAT Master program by [IgH](http://etherlab.org/en/ethercat/). When you launch the EtherCAT master (it is launched automatically on the robot), it scans the ethernet bus to find all the EtherCAT slaves connected (i.e. the boards connected to the motors) via a patch ethernet driver, ping all the slaves and preallocate all necessary resources to be real-time safe.
 To see the master status (might need sudo privileges):
 ```bash
@@ -25,17 +25,28 @@ lsec
 - Codename :  a2r4
   - right arm : ma17
   - left arm : ma20
-- Num axes = 7 (redundant robot)
+- Number of DOF = 7 (redundant robot)
+- Motors : Series Elastic Actuators, highly back drivable, last 2 joint (the wrist) is a differential joint.
 - Human size - Same joint limits as human arm
-- Weight = 7kg+hand (0.8kg)
+- Weight = ~7kg each + hand (0.8kg)
 - Inverse kinematics = ikfast (python bindings)
 - Inverse dynamics = mass model only (gravity compensation) via KDL (complete inverse dynamics model is unstable due to high noise in the velocities and accelerations)
-- Controlled in **torque** (position commands are converted into a torque command)
+- Controlled in **torque**, **position** and (new) **velocity** (position commands are converted into a torque command)
 - Payload max : <2Kg
 - Precision : <1 cm
 - Repetability: good enough for reinforcement learning
 
 ### Hand
+- Codename :  h2r5
+  - right hand : mh16
+  - left hand : mh28
+- Number of DOF = 5 (2 thumb, and 1 per finger)
+- Motors : Series Elastic Actuators, used to enroll the finger tendon. 
+- Adapts to any shape due (enrolls around the object)
+- Weight = ~ 0.8kg
+- Controlled in **torque** and **position** (position commands are converted into a torque command)
+- Payload max : <1Kg
+- Repetability: bad due to high friction.
 
 ### Head
 
