@@ -5,8 +5,7 @@
 The robot at Ensta Paris has 40 motors to actuate all 40 joints. It has 7 per arm, 5 per hands, 8 in the head and 8 in the base. Each motor is connected to a board which deals with low-level control and EtherCAT communication. They are controlled at 4Khz by teir EtherCAT boards, i.e the DSPs (for Digital Signal Processing unit). Although all motors in the head and the base are simple **brushed/brushless DC motors**, motors in the arms and hands are **Series Elastic Actuators**, used to enable fine force sensing.
 
 You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf).
-### EtherCAT boards / DSP
-EtherCAT is the realtime communication protocol used by the realtime computer to communicate with the robot's controller boards, called the DSPs.
+### DSP control boards
 The DSPs have been designed and programmed by Meka robotics. They contain all necessary configuration for the electronic components, a communication applet (EtherCAT applet) and an internal PID for controlling the motor. Source code can be found in mekabot/m3meka/m3dsp.
 
 > Note: There is a python script called m3qa_batch_firmware_update.py that allow to upgrade the DSP's firmware, but I do not recommend anyone non (highly) advised to use it (can potentially cause hardware issues).
