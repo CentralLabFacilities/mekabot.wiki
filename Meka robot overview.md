@@ -18,7 +18,7 @@ ethercat master
 To see all the connected slaves and their status:
 ```bash
 ethercat slaves # Maybe ethercat slaves -v for more verbose
-# Or the short (you need to have m3 installed)
+# Or the shortcut (you need to have m3 installed)
 lsec
 ```
 ### Computers
