@@ -137,7 +137,8 @@ This module is the bridge between kernel and user space. It is used to get all t
 This synchronization semaphore necessitates that RTAI is perfectly configured so that system interruptions does not interfere with it. If RTAI is badly configured, then the m3rt_server might receive the "ok" signal with a lot of delay, breaking the real-time constrain.
 You can read a bit more on interruptions in the RTAI world in the source dir of RTAI : $RTAI_SRC/base/arch/x86/calibration/README_SMI.
 
-### The M3 RT Server (or m3rt_server)
+### The M3 Real-Time Server (or m3rt_server)
+The m3rt_server is the core component that rules the 
 #### M3Components
 #### TCP/IP server
 #### Protobufs
