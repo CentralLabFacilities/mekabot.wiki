@@ -81,12 +81,16 @@ This computer is used to develop python demos, using the cameras, kinects, micro
 
 ## Software
 ### Mekabot M3 software
-This schema illustrates the different software components that runs on the robot, from the very end user interface to actually controlling the motors:
+This schema illustrates the different software components that runs on the robot, from the very end user interface to low-level motor control:
 [![M3 Software architecture](https://docs.google.com/drawings/d/1k4oZghxkHyQGyi3N8z-f0xTZeHwmo-l4X53LVXrH0QY/pub?w=1121&amp)](http://goo.gl/OcNcvQ)
 ### RTAI for real-time applications
-https://www.rtai.org/
+RTAI (for Real Time Application Interface) is a real-time library used to write applications with strict timing constrains. It requires to compile a linux kernel with a provided patch (for the Linux PIPE and HAL) to 'enable' the real-time features. Strict timing constrains is a necessary condition for stable control. Without this patch, there would be a lot of delays, especially getting the status/command/param from the EC Board at 4Hkz, making the robot unstable and unusable.
 
-http://www.cs.ru.nl/lab/rtai/RTAI_User_Manual-3.4.pdf
+You can read more about RTAI on the [official website](https://www.rtai.org/), or reading the (old) [user manual](http://www.cs.ru.nl/lab/rtai/RTAI_User_Manual-3.4.pdf) and the README files in the repo.
+
+On the Meka we use [ShabbyX's unofficial RTAI](https://github.com/ShabbyX/RTAI), who provides helpful updates and support.
+
+We can checkout the [support mailing list](https://mail.rtai.org/pipermail/rtai/?&MMN_position=21:21) to ask questions.
 
 For the latency test, you should run:
 ```
