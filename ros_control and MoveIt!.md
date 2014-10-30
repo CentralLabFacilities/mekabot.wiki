@@ -31,3 +31,6 @@ And maybe rviz (you need to load the rviz config in meka_moveit/config/*.rviz):
 ```
 roslaunch meka_moveit moveit_rviz.launch
 ```
+
+
+> Note: A very good moveit configuration can be found in the [Baxter Cpp repo](https://github.com/davetcoleman/baxter_cpp/).
