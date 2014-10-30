@@ -1,7 +1,9 @@
 ## Meka-mob realtime pc setup from scratch
 
 1. Get [Ubuntu 14.04LTS 64bits](http://www.ubuntu.com/download/desktop)
+
 1. Get [EtherCAT from Igh](https://github.com/ahoarau/ethercat-drivers)
+
 Remove unnecessary kernel modules that might cause the RTAI system to be unstable:
 Open the blacklist conf file: 
 ```
