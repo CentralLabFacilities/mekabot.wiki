@@ -4,14 +4,14 @@ First, make sure your favorite python editor loads the M3 python environment (i.
 
 ## IDE
 I recommend to use [spyder](https://code.google.com/p/spyderlib/) and ipython, there're pretty great (more flexible than eclipse+pydev).
-```
+```bash
 sudo apt-get install spyder ipython
 ```
 
 ### Getting started with Meka python
 
 Get the robot class in the m3 python
-```
+```python
 import m3.humanoid as m3h
 
 meka = m3h.M3Humanoid()
@@ -20,8 +20,8 @@ meka = m3h.M3Humanoid()
 Now we have to tell the realtime pc (mega-mob) that we ant to send commands to it
 First let’s connect to the m3rt_server
 
+```python
 ### Connect to the m3rt_server
-```
 import m3.rt_proxy as m3p
 
 proxy = m3p.M3RtProxy()
@@ -29,7 +29,7 @@ proxy = m3p.M3RtProxy()
 #start the proxy (i.e. connect)
 proxy.start()
 ```
-```
+```python
 # Now that we are connected to the m3rt_server
 # We need to say we want to get status/cmd
 
@@ -48,7 +48,7 @@ proxy.publish_param(meka)
 ```
 # Command Modes
 =================
-```
+```python
 # Joint command (position)
 ## Set the mode Theta with gravity compensation
 meka.set_mode_theta_gc(‘right_arm’)
@@ -60,12 +60,12 @@ meka.set_slew_rate_proportional(‘right_arm’,[1.0]*meka.get_num_dof(‘right_
 meka.set_stiffness(‘right_arm’, [1.0]*meka.get_num_dof(‘right_arm’)) # Value for each joint
 ```
 
-```
+```python
 # Send command/ receive status for all the subscribed components
 proxy.step()
 ```
 
-```
+```python
 # Stop the connection
 proxy.stop()
 ```
