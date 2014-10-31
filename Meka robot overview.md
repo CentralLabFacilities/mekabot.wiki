@@ -138,7 +138,16 @@ This synchronization semaphore necessitates that RTAI is perfectly configured so
 You can read a bit more on interruptions in the RTAI world in the source dir of RTAI : $RTAI_SRC/base/arch/x86/calibration/README_SMI.
 
 ### The M3 Real-Time Server (or m3rt_server)
-The m3rt_server is the core component that rules the 
+The m3rt_server is the robot's realtime system. It creates all the robot's components (motors, joints,  actuators, arms, humanoid etc) and starts the realtime loop that is basically just getting status from every component and sending commands.
 #### M3Components
+M3Component is the base class of everything that runs on the meka.
+It contains a few functions:
+
+* ReadConfig(): each component must have a config file (yaml format), this function is called first for all components to get the config (pids, dependant components, names etc)
+* Startup(): Initialisation. That's usually where you should start threads if you need some. Called once for every components.
+* LinkDependentComponents(): Get the unique pointer to each components you'd like to get status/send command from/to.
+* StepStatus(): update status. Should be implemented.
+* StepCommand(): compute commands. Should be implemented.
+*  Shutdown(): last thing to be called. That's where you free the memory.
 #### TCP/IP server
 #### Protobufs
