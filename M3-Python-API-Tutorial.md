@@ -17,15 +17,19 @@ import m3.humanoid as m3h
 meka = m3h.M3Humanoid()
 ```
 
-# Now we have to tell the realtime pc (mega-mob) that we ant to send commands to it
-# First let’s connect to the m3rt_server
+Now we have to tell the realtime pc (mega-mob) that we ant to send commands to it
+First let’s connect to the m3rt_server
+
+### Connect to the m3rt_server
+```
 import m3.rt_proxy as m3p
 
 proxy = m3p.M3RtProxy()
 
-# start the proxy (i.e. connect)
+#start the proxy (i.e. connect)
 proxy.start()
-
+```
+```
 # Now that we are connected to the m3rt_server
 # We need to say we want to get status/cmd
 
@@ -41,10 +45,10 @@ proxy.publish_param(meka)
 ## So make sure first that the m3ens folder (that contains robot_config) is the same on the realtime pc, otherwise the remote config will be overridden by your local config.
 
 # Now meka is ready to receive some commands
-
+```
 # Command Modes
 =================
-
+```
 # Joint command (position)
 ## Set the mode Theta with gravity compensation
 meka.set_mode_theta_gc(‘right_arm’)
@@ -54,10 +58,14 @@ meka.set_theta_deg(‘right_arm’, [0 0 0 30 0 0 0])
 meka.set_slew_rate_proportional(‘right_arm’,[1.0]*meka.get_num_dof(‘right_arm’))
 ## Set the desired rigidity of the join [0;1]
 meka.set_stiffness(‘right_arm’, [1.0]*meka.get_num_dof(‘right_arm’)) # Value for each joint
+```
 
+```
 # Send command/ receive status for all the subscribed components
 proxy.step()
+```
 
+```
 # Stop the connection
 proxy.stop()
-
+```
