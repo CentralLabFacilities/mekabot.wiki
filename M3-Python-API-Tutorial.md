@@ -48,8 +48,9 @@ proxy.publish_param(meka)
 ```
 # Command Modes
 =================
+
+### Joint command (position)
 ```python
-# Joint command (position)
 ## Set the mode Theta with gravity compensation
 meka.set_mode_theta_gc('right_arm')
 ## Set the desired value in degrees for each joint
