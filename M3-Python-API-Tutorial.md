@@ -47,9 +47,8 @@ proxy.publish_param(meka)
 # Now meka is ready to receive some commands
 ```
 # Command Modes
-=================
 
-### Joint command (position)
+### Joint command (position) : **Theta** and **Theta_gc** (with gravity compensation)
 ```python
 ## Set the mode Theta with gravity compensation
 meka.set_mode_theta_gc('right_arm')
@@ -58,7 +57,17 @@ meka.set_theta_deg('right_arm', [0 0 0 30 0 0 0])
 ## Set the desired velocity [0;1]
 meka.set_slew_rate_proportional('right_arm',[1.0]*meka.get_num_dof('right_arm'))
 ## Set the desired rigidity of the join [0;1]
-meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm')) # Value for each joint
+meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
+```
+
+### Torque command: **Torque** and **Torque_gc**
+```python
+## Set the mode Theta with gravity compensation
+meka.set_mode_torque('right_arm')
+## Set the desired value in degrees for each joint
+meka.set_torque('right_arm', [0 0 0 30 0 0 0])
+## Set the desired rigidity of the join [0;1]
+meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
 
 ```python
