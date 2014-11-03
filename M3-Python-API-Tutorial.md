@@ -67,7 +67,7 @@ Mode **Torque** and **Torque_gc**:
 ## Set the mode Theta with gravity compensation
 meka.set_mode_torque('right_arm')
 ## Set the desired value in degrees for each joint
-meka.set_torque('right_arm', [0 0 0 30 0 0 0])
+meka.set_torque('right_arm', [0 0 0 30 0 0 0]) # 7 values for the 7 joints
 ## Set the desired rigidity of the join [0;1]
 meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
