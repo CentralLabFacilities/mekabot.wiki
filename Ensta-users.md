@@ -9,8 +9,8 @@ Note for Ensta users
 
 * Don't hesitate to use the red button, but be careful that the arms will fall safely (i.e be aware of tables)
 
-* Be gentle with the robot, it cost more that your house :)
+* Be gentle with the robot, it is very expensive :)
 
-* The computer might 'hang' sometimes, it's ok, just press the reset button on the back of the base
+* The computer might 'hang' sometimes, it's ok, just hold the reset button on the back of the base for a few seconds and press it again to restart the computer
 
 Good luck !
