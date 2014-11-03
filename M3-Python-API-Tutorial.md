@@ -91,3 +91,7 @@ proxy.step()
 # Stop the connection
 proxy.stop()
 ```
+
+# Moveit! Python API
+
+http://moveit.ros.org/wiki/MoveIt_Commander 
