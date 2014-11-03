@@ -48,7 +48,8 @@ proxy.publish_param(meka)
 ```
 # Command Modes
 
-### Joint command (position) : **Theta** and **Theta_gc** (with gravity compensation)
+### Joint command (position)
+Mode **Theta** and **Theta_gc** (with gravity compensation):
 ```python
 ## Set the mode Theta with gravity compensation
 meka.set_mode_theta_gc('right_arm')
@@ -60,7 +61,8 @@ meka.set_slew_rate_proportional('right_arm',[1.0]*meka.get_num_dof('right_arm'))
 meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
 
-### Torque command: **Torque** and **Torque_gc**
+### Torque command
+Mode **Torque** and **Torque_gc**:
 ```python
 ## Set the mode Theta with gravity compensation
 meka.set_mode_torque('right_arm')
