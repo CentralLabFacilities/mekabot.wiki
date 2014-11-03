@@ -72,7 +72,7 @@ meka.set_torque('right_arm', [0 0 0 800 0 0 0]) # 7 values for the 7 joints
 meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
 
-### ***EXPERIMENTAL** Velocity command
+### ***EXPERIMENTAL*** Velocity command
 Mode **thetadot** and **thetadot_gc**:
 ```python
 meka.set_mode_thetadot_gc('right_arm')
