@@ -64,10 +64,20 @@ meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ### Torque command
 Mode **Torque** and **Torque_gc**:
 ```python
-## Set the mode Theta with gravity compensation
+## Set the mode torque
 meka.set_mode_torque('right_arm')
-## Set the desired value in degrees for each joint
-meka.set_torque('right_arm', [0 0 0 30 0 0 0]) # 7 values for the 7 joints
+## Set the desired value in mNm for each joint
+meka.set_torque('right_arm', [0 0 0 800 0 0 0]) # 7 values for the 7 joints
+## Set the desired rigidity of the join [0;1]
+meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
+```
+
+### ***EXPERIMENTAL** Velocity command
+Mode **thetadot** and **thetadot_gc**:
+```python
+meka.set_mode_thetadot_gc('right_arm')
+## Set the desired value in degrees/s for each joint
+meka.set_thetadot('right_arm', [0 0 0 0 0 0 0]) # Stay immobile
 ## Set the desired rigidity of the join [0;1]
 meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
