@@ -127,9 +127,7 @@ And check if the timers stall.
 
 Troubleshooting:
 
-* After the latency test, the TSC timer stalls or get unstable (see some explanation [here](https://software.intel.com/en-us/blogs/2013/06/20/eliminate-the-dreaded-clocksource-is-unstable-message-switch-to-tsc-for-a-stable)), it switches to refined-jiffies. It means that the computer is not properly configured for RTAI.
-
-
+* After the latency test, the TSC timer stalls or get unstable (see some explanation [here](https://software.intel.com/en-us/blogs/2013/06/20/eliminate-the-dreaded-clocksource-is-unstable-message-switch-to-tsc-for-a-stable)), it switches to refined-jiffies. It means that the computer is not properly configured for RTAI. You should disable every unnecessary modules (look for blacklist.conf) that might cause timers to stall. 
 
 ### The kernel module m3ec.ko
 This module is the bridge between kernel and user space. It is used to get all the information (current torque, current 'current' etc) from the slaves (the EtherCAT boards connected to the motors) and writes them to a shared memory (an real-time shared memory). Ideally is would run at the same speed as the m3rt_server but due to the amount  of slaves (~40) on the robot, it requires that the data is split into multiple Ethernet frames, called domains. On the robot, we need to have 4 domains to get all the 40 slaves data, meaning that the kernel module needs to run at 4 times the m3rt_server speed, 4 x 1Khz = **4Khz**. Then every 4 runs, it sends a signal via a **synchronization semaphore** to the m3rt_server (which wait on this semaphore) to notify him that all the data has been updated.
