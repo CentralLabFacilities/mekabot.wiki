@@ -1,8 +1,8 @@
 ## Meka-mob realtime pc setup from scratch
 
-1. Get [Ubuntu 14.04LTS 64bits](http://www.ubuntu.com/download/desktop)
+* Get [Ubuntu 14.04LTS 64bits](http://www.ubuntu.com/download/desktop)
 
-1. Get [EtherCAT from Igh](https://github.com/ahoarau/ethercat-drivers)
+* Get [EtherCAT from Igh](https://github.com/ahoarau/ethercat-drivers)
 
 Remove unnecessary kernel modules that might cause the RTAI system to be unstable:
 Open the blacklist conf file: 
@@ -47,12 +47,15 @@ blacklist serio_raw
 blacklist lp
 blacklist ppdev
 ```
-1. Get RTAI / Mekabot / ROS
+
+* Get RTAI / Mekabot / ROS
+
 ```
 Compile with -DETHERCAT=1 -DCMAKE_BUILD_TYPE=Release
 ```
 
-1. Setup the student account 
+* Setup the student account 
+
 First create a non-admin account Student with a password, then open the sudoers file:
 ```
 sudo visudo 
