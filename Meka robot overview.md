@@ -143,11 +143,32 @@ The m3rt_server is the robot's realtime system. It creates all the robot's compo
 M3Component is the base class of everything that runs on the meka.
 It contains a few functions:
 
-* ReadConfig(): each component must have a config file (yaml format), this function is called first for all components to get the config (pids, dependant components, names etc)
-* Startup(): Initialisation. That's usually where you should start threads if you need some. Called once for every components.
-* LinkDependentComponents(): Get the unique pointer to each components you'd like to get status/send command from/to.
-* StepStatus(): update status. Should be implemented.
-* StepCommand(): compute commands. Should be implemented.
-*  Shutdown(): last thing to be called. That's where you free the memory.
+* **ReadConfig()**: each component must have a config file (yaml format), this function is called first for all components to get the config (pids, dependant components, names etc)
+* **Startup()**: Initialisation. That's usually where you should start threads if you need some. Called once for every components.
+* **LinkDependentComponents()**: Get the unique pointer to each components you'd like to get status/send command from/to.
+* **StepStatus()**: update status. Should be implemented.
+* **StepCommand()**: compute commands. Should be implemented.
+*  **Shutdown()**: last thing to be called. That's where you free the memory.
+
+
+You can check the [m3 cmake package creator](https://github.com/ahoarau/m3-cmake-project-creator) as a tutorial. 
+
 #### TCP/IP server
-#### Protobufs
+The TCP/IP server allows the realtime server (m3rt_server) to receive commands (status and param) from remote clients, like **meka-moch**, using the M3 Python API. Protobufs iis the communication protocol used to send data beetween C++ and python, via serialization.
+
+> Note: The speed of the TCP/IP server as been greatly improved to 250Hz (originally it was ~60Hz). Delays are quite short if the computer is connected with ethernet, so you can prototype some control laws, but don't except high speed and robust control with python and network sharing.
+
+> Note2: Even though no remote c++ API has been written, you can still 'connect' remotely to the robot with c++ using the protobuf. But you'll have to write your own API.
+
+#### Google Protobufs
+
+[Official Google Protobuf wiki](https://developers.google.com/protocol-buffers/docs/overview)
+
+Protobuf is nice mechanism to serialize data. It uses a .proto file (language agnostic) where you can define messages you'd like to share (floats, strings etc), and generates c++, python (more are available) to encode/decode data.
+
+All status, parameters and commands are defined as a protobuf message. When you subscribe to the status of a component (ex: M3Humanoid, the highest level), you actually tell the m3rt_server to send you the **serialized** version of the protobuf from the c++ (realtime), that it automatically **deserializes** to put in the generated protobuf python, on the client side (i.e your side). It's the same for param and command.
+
+The same way, when you send command to the robot, you actually change the attributes of the generated protobuf python class ( named *_pb2.py ), then when you call proxy.step(), it serializes this class (it's made for that), send it via standard TCP/IP, the m3rt_server (c++) receives the serializes data, deserializes it to put on it's own c++ protobuf class (generated from the .proto).
+
+
+
