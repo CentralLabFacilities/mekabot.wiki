@@ -11,13 +11,16 @@ m3rt_server_run
 
 Demos are located in /usr/local/bin, not all of them are working but at least a few:
 
-```
+```python
 # Demo arms
 m3_demo_arm_a2r5.py
+
 # Demo hand
 m3_demo_hand_h2r5.py
+
 # Demo zlift (you might need to calibrate it, see below)
 m3_demo_zlift_z2r1.py
+
 # Bring up base
 m3qa_omnibase_calibrate
 ```
