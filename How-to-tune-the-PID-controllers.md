@@ -17,6 +17,9 @@ Basically what we need on the robot is fast responsiveness and no overshoot, oth
 
 >Note: In most cases, the 'D' term is 0 or very low.
 
+**Warning : The robot might shake if the PID gains are set too high. This can cause hardware issues, so keep the red button in hand at all time when tuning the PIDs.**
+
+
 #### Tuning Torque Control PID
 
 Torque is the lowest level from which the other modes derives, so if torque mode works perfectly, then the other modes (theta, thetadot) will work even better.
@@ -29,11 +32,18 @@ Then the parameters are in the **ctrl_simple** component attached to each actuat
 
 When you're done, you can press ***save*** to save the config file. 
 
+>Note: Arm motors can be quite precise and fast (no overshoot and fast responsiveness), so unless PID torque torque is perfect, don't save it.
+
 >Note: Thanks to overlays, you copy all the **real_robot** content in a different location and overlay the config files so the original configuration of the robot remains unchanged.
 
 #### Tuning Position Control PID
 
-Same as above, put the actuator in **theta** mode, then tune the pid in **ctrl_simple**, **pid_theta**
+Same as above, put the actuator in **theta** mode, then tune the pid in **ctrl_simple**, **pid_theta**.
+
+**Warning**: if you improve the torque mode, then the theta mode will probably become **unstable**, because the previous gains are now **too high** for the robot. Usually you'll have to **lower** them (and that's a nice feature in the end because low gains means more compliance !).
+
+
+>Note: If you tune it well, you can achieve a **~0.1 degrees accuracy**.
 
 #### Tuning Velocity Control PID
 
