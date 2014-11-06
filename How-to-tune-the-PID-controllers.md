@@ -1,4 +1,4 @@
-### M3 Joint Tuning
+# M3 Joint Tuning Tool
 
 Tuning the PID controllers is a very easy process using the joint tuning tool. It will help you set gains and send commands to the robot so you can see the modifications in realtime.
 
@@ -9,7 +9,7 @@ Launch the GUI:
 m3dev_joint_tuning.py
 ```
  
-#### Tuning PID controllers: general information
+## Tuning PID controllers: general information
 
 Check out [PID without a PHD](http://m.eet.com/media/1112634/f-wescot.pdf).
 
@@ -20,7 +20,7 @@ Basically what we need on the robot is fast responsiveness and no overshoot, oth
 **Warning : The robot might shake if the PID gains are set too high. This can cause hardware issues, so keep the red button in hand at all time when tuning the PIDs.**
 
 
-#### Tuning Torque Control PID
+## Tuning Torque Control PID
 
 Torque is the lowest level from which the other modes derives, so if torque mode works perfectly, then the other modes (theta, thetadot) will work even better.
 
@@ -36,7 +36,7 @@ When you're done, you can press ***save*** to save the config file.
 
 >Note: Thanks to overlays, you copy all the **real_robot** content in a different location and overlay the config files so the original configuration of the robot remains unchanged.
 
-#### Tuning Position Control PID
+## Tuning Position Control PID
 
 Same as above, put the actuator in **theta** mode, then tune the pid in **ctrl_simple**, **pid_theta**.
 
@@ -45,7 +45,7 @@ Same as above, put the actuator in **theta** mode, then tune the pid in **ctrl_s
 
 >Note: If you tune it well, you can achieve a **~0.1 degrees accuracy**.
 
-#### Tuning Velocity Control PID
+## Tuning Velocity Control PID
 
 PID parameters for the velocity controller are directly in the **joint** component of the actuator.
 
