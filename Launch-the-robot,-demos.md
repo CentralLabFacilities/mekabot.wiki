@@ -32,4 +32,4 @@ Every time the robot is power cycled, the zlift looses it's calibration. If you 
 
 Please be aware the robot is gonna go **down** so make sure the arm and hands don't touch the floor.
 
-### Chek out the [Python API](https://github.com/ahoarau/mekabot/wiki/M3-Python-API-Tutorial)
+### Now check out the [Python API](https://github.com/ahoarau/mekabot/wiki/M3-Python-API-Tutorial)
