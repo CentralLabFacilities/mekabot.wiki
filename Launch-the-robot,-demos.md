@@ -31,3 +31,5 @@ m3qa_omnibase_calibrate
 Every time the robot is power cycled, the zlift looses it's calibration. If you are planning to use the zlift, launch m3_demo_zlift_z2r1.py to calibrate it.
 
 Please be aware the robot is gonna go **down** so make sure the arm and hands don't touch the floor.
+
+### Chek out the [Python API](https://github.com/ahoarau/mekabot/wiki/M3-Python-API-Tutorial)
