@@ -15,7 +15,7 @@ So now open the following file :
 
 ```bash
 gedit ~/rtai/base/arch/x86/calibration/smi-module.c
-```bash
+```
 
 And add the name and id of your device as the other ones in the file. For example :
 
@@ -23,7 +23,7 @@ And add the name and id of your device as the other ones in the file. For exampl
 #ifndef PCI_DEVICE_ID_INTEL_B75
 #define PCI_DEVICE_ID_INTEL_B75  0x1e49
 #endif
-```bash
+```
 
 AND
 
