@@ -84,7 +84,7 @@ This computer is used to develop python demos, using the cameras, kinects, micro
 This schema illustrates the different software components that runs on the robot, from the very end user interface to low-level motor control:
 [![M3 Software architecture](https://docs.google.com/drawings/d/1k4oZghxkHyQGyi3N8z-f0xTZeHwmo-l4X53LVXrH0QY/pub?w=1121&amp)](http://goo.gl/OcNcvQ)
 ### RTAI for real-time applications
-RTAI (for Real Time Application Interface) is a real-time library used to write applications with strict timing constrains. It requires to compile a linux kernel with a provided patch (for the Linux PIPE and HAL) to 'enable' the real-time features. Strict timing constrains is a necessary condition for stable control. Without this patch, there would be a lot of delays, especially getting the status/command/param from the EC Board at 4Hkz, making the robot unstable and unusable.
+RTAI (for Real Time Application Interface) is a real-time library used to write applications with strict timing constrains. It requires to compile a linux kernel with a provided patch (for the Linux PIPE and HAL) to 'enable' the real-time features. Strict timing constraints is a necessary condition for stable control. Without this patch, there would be a lot of delays, especially getting the status/command/param from the EC Board at 4Hkz, making the robot unstable and unusable.
 
 You can read more about RTAI on the [official website](https://www.rtai.org/), or reading the (old) [user manual](http://www.cs.ru.nl/lab/rtai/RTAI_User_Manual-3.4.pdf) and the README files in the repo.
 
@@ -92,42 +92,6 @@ On the Meka we use [ShabbyX's unofficial RTAI](https://github.com/ShabbyX/RTAI),
 
 We can checkout the [support mailing list](https://mail.rtai.org/pipermail/rtai/?&MMN_position=21:21) to ask questions.
 
-For the latency test, you should run:
-```
-cd /usr/realtime/testsuite/kern/latency/
-./run
-# ctrl+c to stop
-```
-```
-TODO: example here
-```
-
-Once you've finished checking you don't have any overruns and that your latencies are *acceptable*, check that the timers are not going crazy (the computer might hang later if so):
-```
-dmesg | grep clock
-```
-Should say that the current clock is **TSC**, and **not** switched back to **refined-jiffies**:
-```
-[    0.248375] Switched to clocksource refined-jiffies
-[    0.257802] Switched to clocksource acpi_pm
-[    0.622418] rtc_cmos 00:05: setting system clock to 2014-10-16 09:15:25 UTC (1413450925)
-[    0.649505] PTP clock support registered
-[    0.933432] e1000e 0000:00:19.0 eth0: registered PHC clock
-[    1.543413] tsc: Refined TSC clocksource calibration: 2793.657 MHz
-[    2.544694] Switched to clocksource tsc
-```
-
-You can also do the same with the m3 system:
-```
-m3rt_insmods
-m3rt_rmmods
-dmesg | grep clock
-```
-And check if the timers stall.
-
-Troubleshooting:
-
-* After the latency test, the TSC timer stalls or get unstable (see some explanation [here](https://software.intel.com/en-us/blogs/2013/06/20/eliminate-the-dreaded-clocksource-is-unstable-message-switch-to-tsc-for-a-stable)), it switches to refined-jiffies. It means that the computer is not properly configured for RTAI. You should disable every unnecessary modules (look for blacklist.conf) that might cause timers to stall. 
 
 ### The kernel module m3ec.ko
 This module is the bridge between kernel and user space. It is used to get all the information (current torque, current 'current' etc) from the slaves (the EtherCAT boards connected to the motors) and writes them to a shared memory (an real-time shared memory). Ideally is would run at the same speed as the m3rt_server but due to the amount  of slaves (~40) on the robot, it requires that the data is split into multiple Ethernet frames, called domains. On the robot, we need to have 4 domains to get all the 40 slaves data, meaning that the kernel module needs to run at 4 times the m3rt_server speed, 4 x 1Khz = **4Khz**. Then every 4 runs, it sends a signal via a **synchronization semaphore** to the m3rt_server (which wait on this semaphore) to notify him that all the data has been updated.
