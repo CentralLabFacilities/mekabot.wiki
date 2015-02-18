@@ -50,6 +50,7 @@ blacklist ppdev
 
 * Get RTAI / Mekabot / ROS
 
+You might want to [compile your own RTAI kernel](https://github.com/ahoarau/m3installation/blob/master/rtai-kernel-build.md).
 ```
 Compile with -DETHERCAT=1 -DCMAKE_BUILD_TYPE=Release
 ```
