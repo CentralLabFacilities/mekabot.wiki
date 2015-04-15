@@ -81,12 +81,12 @@ meka.set_thetadot('right_arm', [0 0 0 0 0 0 0]) # Stay immobile
 ## Set the desired rigidity of the join [0;1]
 meka.set_stiffness('right_arm', [1.0]*meka.get_num_dof('right_arm'))
 ```
-
+### Send/Receive commands 
 ```python
 # Send command/ receive status for all the subscribed components
 proxy.step()
 ```
-
+### Stop the connection
 ```python
 # Stop the connection
 proxy.stop()
