@@ -1,8 +1,8 @@
-![Meka robot at Ensta Paristech](http://googledrive.com/host/0B6zWJ1Gzg1UTVkgtMWJaX1NCdVE/meka.jpg)
+![Meka robot at CITEC, University of Bielefeld](http://i.imgur.com/rd63NKx.jpg)
 ## Hardware
 ### Motors
 
-The robot at Ensta Paris has 40 motors to actuate all 40 joints. It has 7 per arm, 5 per hands, 8 in the head and 8 in the base. Each motor is connected to a board which deals with low-level control and EtherCAT communication. They are controlled at 4Khz by teir EtherCAT boards, i.e the DSPs (for Digital Signal Processing unit). Although all motors in the head and the base are simple **brushed/brushless DC motors**, motors in the arms and hands are **Series Elastic Actuators**, used to enable fine force sensing.
+The robot at CITEC Bielefeld has 37 motors to actuate all 37 joints. It has 7 per arm, 5 per hands, 2 in the head, 2 in the torso, 9 in the base including the zlift. Each motor is connected to a board which deals with low-level control and EtherCAT communication. They are controlled at 4Khz by teir EtherCAT boards, i.e the DSPs (for Digital Signal Processing unit). Although all motors in the head and the base are simple **brushed/brushless DC motors**, motors in the arms and hands are **Series Elastic Actuators**, used to enable fine force sensing.
 
 You can read more about series elastic actuators [here](http://www.cc.gatech.edu/fac/Chris.Atkeson/legs/jh1c.pdf), [here](http://groups.csail.mit.edu/lbr/hrg/1995/mattw_ms_thesis.pdf) or [here](http://www.ihmc.us/users/jpratt/publications/2004_Pratt_SPIE.pdf).
 ### DSP control boards
@@ -26,8 +26,8 @@ lsec
 ### Arms
 ![Meka A2 Arm](http://venturebeat.files.wordpress.com/2013/12/meka-arm.jpg)
 - Codename :  a2r4
-  - right arm : ma17
-  - left arm : ma20
+  - right arm : ma29
+  - left arm : ma30
 - Number of DOF = 7 (redundant robot)
 - Motors : Series Elastic Actuators, highly back drivable, last 2 joint (the wrist) is a differential joint.
 - Human size - Same joint limits as human arm
@@ -41,8 +41,8 @@ lsec
 
 ### Hand
 - Codename :  h2r5
-  - right hand : mh16
-  - left hand : mh28
+  - right hand : mh24
+  - left hand : mh26
 - Number of DOF = 5 (2 thumb, and 1 per finger)
 - Motors : Series Elastic Actuators, used to enroll the finger tendon. 
 - Adapts to any shape due (enrolls around the object)
@@ -53,7 +53,7 @@ lsec
 
 ### Head
 - Codename :  s2r1
-- Number of DOF = 5 (2 thumb, and 1 per finger)
+- Number of DOF = 2
 - Motors : Brushless DC motors, no SEAs
 - Controlled in **position only** (no series elastic actuators)
 
@@ -65,18 +65,18 @@ lsec
 - Wheels by Holomni LLC (also bought by Google in december 2013)
 
 ### Computers
-The Meka robot at Ensta ParisTech has two embedded computers on it : **meka-mob** and **meka-moch**.
-#### Meka-mob (RTPC)
+The Meka robot at CITEC Bielefeld has two embedded computers on it : **meka-man** and **meka-marbel**.
+#### Meka-man (RTPC)
 This is the real-time PC, i.e an Ubuntu 14.04 LTS (oct 2014) Desktop with an RTAI-patched kernel. It has two Ethernet controllers : a simple one connected to internet via the internal router, and one connected to the EtherCAT boards (via multiple series of switches). This computer has the responsability to launch the real-time server, updating status from all the EC boards, receiving commands and parameters from connected clients (via TCP/IP) and sending them to the EC boards. 
 
 This computer is used to develop real-time components (inside the 1Khz real-time loop) and shared memory components. You might also integrate some ROS real-time components in your M3 components or shared memory components (see http://wiki.ros.org/realtime_tools).
 
 > Note: This computer should **not** be loaded with 'heavy' stuff (computationally speaking), graphics and crazy web browsing while running the real-time server. It might cause unexpected interruptions and break the real-time loop, and hang the computer (the robot will crash).
 
-#### Meka-moch (PC)
-This is the 'extra' computer. It's a standard Ubuntu 14.04 LTS (oct 2014) with the m3 python API installed. The eyes cameras and the kinect(s) are connected to this computer.
+#### Meka-marbel (PC)
+This is the 'extra' computer. It's a standard Ubuntu 14.04 LTS (oct 2014) with the m3 python API installed. The cameras are connected to this computer.
 
-This computer is used to develop python demos, using the cameras, kinects, microphones or whatever and ROS related stuff that should not be inside the real-time computer.
+This computer is used to develop python demos, using the cameras, kinects, microphones, speakers or whatever and ROS related stuff that should not be inside the real-time computer.
 
 
 ## Software
