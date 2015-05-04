@@ -1,9 +1,11 @@
-Welcome to the Mekabot wiki!
+# Welcome to the Mekabot wiki!
 
-You can find here some useful information about the Meka robot.
+**[Read me first](safety-instructions)**
 
-1. [Meka Robot Overview](Meka-robot-overview)
+***
 
-1. [How to turn on/off the robot](https://docs.google.com/drawings/d/1SVNaEhfThUyQvDMlg8TGZ6e2gySyyOBO-TSvhyAtW30)
+[Meka Robot Overview](Meka-robot-overview)
 
-2. [Getting started with the Meka](https://github.com/ahoarau/mekabot/wiki/Launch-the-robot,-demos)
+[How to turn on/off the robot](https://docs.google.com/drawings/d/1SVNaEhfThUyQvDMlg8TGZ6e2gySyyOBO-TSvhyAtW30)
+
+[Getting started with the Meka](https://github.com/ahoarau/mekabot/wiki/Launch-the-robot,-demos)
