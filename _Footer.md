@@ -1,1 +1,1 @@
-> Author: Antoine Hoarau <hoarau.robotics@gmail.com>
+> Author: <plueckin@techfak.uni-bielefeld.de>
