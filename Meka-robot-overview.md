@@ -64,6 +64,15 @@ lsec
 - Can sense the applied forces (estimation base on current)
 - Wheels by Holomni LLC (also bought by Google in december 2013)
 
+### Batteries
+- 10 12V/12AH sealed lead acid batteries (SLA) providing 24V/60AH
+- System voltage levels provided via the Ethercat bus 
+- Real time system should stop functioning if power level drops below 18V
+- Hot swapping of charge box supported. **Recommended: have motors powered off when plugging/unplugging the connecter!**
+- While charging the system will run off of a 24V supply internal to the charge box. May not provide sufficient power for dynamic tasks for the base and payload that require high current drafts
+- When attached for extended periods of time, the charge unit will enter a trickle charge mode. So it's okay to do that
+- ** SLA batteries have limited number of charge/discharge cycles! To extend battery life do not leave the power switch in "On" for long periods of time if charge box is not connected**
+
 ### Computers
 The Meka robot at CITEC Bielefeld has two embedded computers on it : **meka-man** and **meka-marbel**.
 #### Meka-man (RTPC)
