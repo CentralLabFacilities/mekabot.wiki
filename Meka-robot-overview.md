@@ -52,13 +52,13 @@ lsec
 - Repeatability: bad due to high friction.
 
 ### Head
-- Codename :  s2r1
+- Codename :  s3r1
 - Number of DOF = 2
 - Motors : Brushless DC motors, no SEAs
 - Controlled in **position only** (no series elastic actuators)
 
 ### Base + Lift
-- Codename :  mb2
+- Codename :  mb7 + mz7
 - Quasi holonomic behavior
 - Number of DOF = 3 (X,Y and \theta)
 - Can sense the applied forces (estimation base on current)
