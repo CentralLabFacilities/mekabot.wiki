@@ -24,7 +24,6 @@ ethercat slaves # Maybe ethercat slaves -v for more verbose
 lsec
 ```
 ### Arms
-![Meka A2 Arm](http://venturebeat.files.wordpress.com/2013/12/meka-arm.jpg)
 - Codename :  a2r4
   - right arm : ma29
   - left arm : ma30
@@ -53,6 +52,7 @@ lsec
 
 ### Head
 - Codename :  s3r1
+  - product name: ms8
 - Number of DOF = 2
 - Motors : Brushless DC motors, no SEAs
 - Controlled in **position only** (no series elastic actuators)
@@ -63,6 +63,10 @@ lsec
 - Number of DOF = 3 (X,Y and \theta)
 - Can sense the applied forces (estimation base on current)
 - Wheels by Holomni LLC (also bought by Google in december 2013)
+
+### Torso
+- Codename :  mt6
+- Number of DOF = 2 (+1 coupled joint)
 
 ### Batteries
 - 10 12V/12AH sealed lead acid batteries (SLA) providing 24V/60AH
